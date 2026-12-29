@@ -5,7 +5,7 @@ def get(url, out):
     urllib.request.urlretrieve(url, out)
 # tiles
 if not os.path.exists("app/src/main/assets/tiles/global/5/0/0.webp"):
-    get("https://planetarymaps.usgs.gov/mosaic/Mercury_MESSENGER_ClrMosaic_global_665m_v3.tif","/tmp/moon8k.tif")
+    get("https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_MESSENGER_ClrMosaic_global_665m_v3.tif","/tmp/moon8k.tif")
     from PIL import Image
     Image.MAX_IMAGE_PIXELS=None
     im=Image.open("/tmp/moon8k.tif").convert("RGB")
