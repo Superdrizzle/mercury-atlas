@@ -1,0 +1,12 @@
+/* Mercury Atlas — approximate MESSENGER ground-track swaths. */
+(function () {
+  window.ROVER_ROUTES = {
+    caloris: { color: '#35d3e8', label: 'MESSENGER ground track · approximate', points: [
+      [55,155],[42,158],[30.5,161.2],[18,164],[5,166],[-8,168]] },
+    hokusai: { color: '#ffb054', label: 'MESSENGER ground track · approximate', points: [
+      [80,10],[68,14],[57.8,17.8],[45,21],[32,24]] },
+    prokofiev: { color: '#7ee787', label: 'MESSENGER polar passes · approximate', points: [
+      [72,40],[79,52],[85.9,62.9],[82,80],[74,95]] }
+  };
+  window.ROVER_GALLERY = {"caloris": [{"file": "caloris-1.jpg", "title": "Caloris Basin - in Color!", "nasa_id": "PIA10359", "dims": "1012x1030"}, {"file": "caloris-2.jpg", "title": "The Mighty Caloris", "nasa_id": "PIA19213", "dims": "3000x3000"}, {"file": "caloris-3.jpg", "title": "A Global View of Mercury Surface", "nasa_id": "PIA12051", "dims": "683x1400"}, {"file": "caloris-4.jpg", "title": "A Trio of Craters: Munch, Sander, and Poe", "nasa_id": "PIA12034", "dims": "1018x1026"}], "hokusai": [{"file": "hokusai-1.jpg", "title": "Hi, Hokusai!", "nasa_id": "GSFC_20171208_Archive_e001354", "dims": "1024x1020"}, {"file": "hokusai-2.jpg", "title": "Smooth Plains in Mercury's North", "nasa_id": "GSFC_20171208_Archive_e001919", "dims": "512x508"}, {"file": "hokusai-3.jpg", "title": "False Color View of Mercury", "nasa_id": "GSFC_20171208_Archive_e001544", "dims": "640x360"}, {"file": "hokusai-4.jpg", "title": "Hot and Cold", "nasa_id": "PIA19247", "dims": "2044x1550"}], "rachmaninoff": [{"file": "rachmaninoff-1.jpg", "title": "In Tribute", "nasa_id": "PIA19450", "dims": "3000x1942"}, {"file": "rachmaninoff-2.jpg", "title": "Anyone Else Think This Looks Like the Cookie Monster?", "nasa_id": "GSFC_20171208_Archive_e001645", "dims": "634x640"}, {"file": "rachmaninoff-3.jpg", "title": "Details of MESSENGER Impact Location", "nasa_id": "PIA19443", "dims": "1262x1400"}, {"file": "rachmaninoff-4.jpg", "title": "One of the Last", "nasa_id": "PIA19445", "dims": "508x512"}], "prokofiev": [{"file": "prokofiev-1.jpg", "title": "The End Is Near", "nasa_id": "PIA19424", "dims": "1020x1024"}, {"file": "prokofiev-2.jpg", "title": "Peaking Into the Dark", "nasa_id": "GSFC_20171208_Archive_e001365", "dims": "1024x1024"}, {"file": "prokofiev-3.jpg", "title": "Happy Little Crater on Mercury", "nasa_id": "GSFC_20171208_Archive_e001625", "dims": "1020x1024"}, {"file": "prokofiev-4.jpg", "title": "Crater Close-up Captured! ", "nasa_id": "PIA18372", "dims": "1024x1024"}]};
+})();

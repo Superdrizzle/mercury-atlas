@@ -1,0 +1,8 @@
+☿️ Mercury, mapped. Now hear it.
+
+Mercury Atlas v1.0.0 is live — an offline Mercury atlas with NASA MESSENGER imagery, Caloris Basin to Prokofiev's polar ice, voice narration, plasma-wave audio looping at 20%, the MESSENGER spacecraft in 3D, and high-res photo streaming.
+
+⬇️ Free: github.com/Superdrizzle/mercury-atlas/releases
+☕ buymeacoffee.com/Superdrizzle
+
+#Mercury #MESSENGER #NASA #BepiColombo #SpaceTech #Android #OpenSource #AtlasOrbitalScanning

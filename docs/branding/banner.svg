@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 512">
+  <rect width="2048" height="512" fill="#050E24"/>
+  <circle cx="1720" cy="256" r="190" fill="#B8B2A8"/>
+  <circle cx="1660" cy="210" r="42" fill="#B9C0CA"/><circle cx="1790" cy="310" r="30" fill="#B9C0CA"/>
+  <ellipse cx="1720" cy="256" rx="300" ry="96" fill="none" stroke="#00D9FF" stroke-width="8" transform="rotate(-18 1720 256)"/>
+  <circle cx="1990" cy="170" r="14" fill="#00D9FF"/>
+  <text x="110" y="240" font-family="Inter, Arial, sans-serif" font-size="118" font-weight="700" letter-spacing="14" fill="#FFFFFF">MERCURY ATLAS</text>
+  <text x="116" y="330" font-family="Inter, Arial, sans-serif" font-size="46" fill="#00D9FF">Mercury, mapped. Now hear it.</text>
+  <text x="116" y="400" font-family="Inter, Arial, sans-serif" font-size="32" fill="#C7CDD6">Offline Mercury atlas · NASA imagery · Voice · 3D</text>
+</svg>
