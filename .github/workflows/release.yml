@@ -1,0 +1,42 @@
+name: Build and release APK
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version (e.g. 1.0.0)
+        required: true
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch missing assets
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow
+          python3 scripts/fetch_assets.py
+          if [ -n "$(git status --porcelain)" ]; then git config user.name "github-actions"; git config user.email "actions@github.com"; git add -A; git commit -m "Fetch Mercury Atlas tiles/images"; git push; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          VERSION="${{ inputs.version }}"
+          if [ -z "$VERSION" ]; then VERSION="${GITHUB_REF_NAME#v}"; fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if [ -n "$KEYSTORE_BASE64" ]; then echo "$KEYSTORE_BASE64" | base64 -d > keystore.jks; printf 'storeFile=../keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_ALIAS }}" "${{ secrets.KEY_PASSWORD }}" > keystore.properties; gradle assembleRelease; cp app/build/outputs/apk/release/app-release.apk "MercuryAtlas-$VERSION.apk"; else gradle assembleDebug; cp app/build/outputs/apk/debug/app-debug.apk "MercuryAtlas-$VERSION.apk"; fi
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: Mercury Atlas v${{ env.VERSION }}
+          files: MercuryAtlas-${{ env.VERSION }}.apk
