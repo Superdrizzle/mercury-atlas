@@ -50,7 +50,7 @@ def composer_audio():
     tracks = [
         ("01-debussy-clair-de-lune.mp3", "https://upload.wikimedia.org/wikipedia/commons/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg", 2, 118),
         ("02-rachmaninoff-etude-tableau.mp3", "https://upload.wikimedia.org/wikipedia/commons/8/8a/Sergei_Rachmaninoff_-_Etudes-Tableaux%2C_Op._39%2C_No._5.oga", 0, 105),
-        ("03-beethoven-moonlight.mp3", "https://upload.wikimedia.org/wikipedia/commons/4/48/Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%22moonlight%22%2C_op._27_no._2_-_i._adagio_sostenuto.ogg", 2, 118),
+        ("03-beethoven-moonlight.mp3", "https://upload.wikimedia.org/wikipedia/commons/4/48/Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg", 2, 118),
         ("04-prokofiev-suggestion-diabolique.mp3", "https://archive.org/download/Prokofiev-2VirtuosoPianoPiecesArrangedForAcousticGuitar/ProkofievSuggestionDiabolique.mp3", 0, 105),
     ]
     old = ["01-whistler-waves.mp3","02-chorus-waves.mp3","03-spooky-saturn.mp3",
