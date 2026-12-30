@@ -1,6 +1,6 @@
 ☿️ Mercury, mapped. Now hear it.
 
-Mercury Atlas v1.0.0 is live — an offline Mercury atlas with NASA MESSENGER imagery, Caloris Basin to Prokofiev's polar ice, voice narration, plasma-wave audio looping at 20%, the MESSENGER spacecraft in 3D, and high-res photo streaming.
+Mercury Atlas v1.0.2 is live — an offline Mercury atlas with NASA MESSENGER imagery, Caloris Basin to Prokofiev's polar ice, voice narration, music by Debussy, Rachmaninoff, Beethoven and Prokofiev — the composers Mercury is named for — with Debussy looping at 30%, the MESSENGER spacecraft in 3D, and high-res photo streaming.
 
 ⬇️ Free: github.com/Superdrizzle/mercury-atlas/releases
 ☕ buymeacoffee.com/Superdrizzle

@@ -76,7 +76,7 @@
   function speakDescription(p) {
     if (!state.voice || !p) return;
     var text = p.desc;
-    // Duck the background plasma-wave audio while the voice reads.
+    // Duck the background composer music while the voice reads.
     if (audioIsPlaying()) { voiceDuckedAudio = true; pauseAudio(); }
     // Realistic pre-generated narration (Voicebox-style neural voice),
     // bundled offline; falls back to device TTS if a clip is missing.
@@ -148,7 +148,7 @@
   }
 
   // ---------- In-app updates ----------
-  var APP_VERSION = '1.0.1';
+  var APP_VERSION = '1.0.2';
   var pendingUpdateUrl = null;
   function cmpVer(a, b) {
     var pa = a.split('.').map(Number), pb = b.split('.').map(Number);
@@ -449,9 +449,8 @@
     cardAudio.hidden = !placeClips.length;
     if (placeClips.length) {
       $('cardAudioTitle').textContent = 'Hear ' + p.name;
-      $('cardAudioSub').textContent = placeClips.length + ' recordings · ' +
-        (id === 'insight' ? 'marsquakes, wind & lander' : 'wind, lasers & helicopter');
-      cardAudio.setAttribute('aria-label', 'Listen to ' + placeClips.length + ' NASA recordings from ' + p.name);
+      $('cardAudioSub').textContent = placeClips[0].title;
+      cardAudio.setAttribute('aria-label', 'Listen to music by the composer ' + p.name + ' is named for');
     }
     updateCardAudio();
 
@@ -661,7 +660,7 @@
     map.flyTo([HOME.lat, HOME.lng], window.innerWidth < 600 ? HOME.zoomPortrait : HOME.zoom, { duration: 1.05, easeLinearity: 0.22 });
   }
 
-  // ---------- Sounds of Mars ----------
+  // ---------- Composer music ----------
   var soundEl = null, audioIdx = 0, audioLoadedIdx = -1, audioBuilt = false, audioRaf = 0, audioErrorNoted = false;
 
   function fmtAudioTime(sec) {
@@ -677,7 +676,7 @@
     if (soundEl) return soundEl;
     soundEl = new Audio();
     soundEl.preload = 'auto';
-    soundEl.volume = 0.2; // first Mars sound loops at 20% while app is open
+    soundEl.volume = 0.3; // Debussy loops at 30% while app is open
     soundEl.loop = true;
     soundEl.addEventListener('play', updateAudioUi);
     soundEl.addEventListener('pause', updateAudioUi);
@@ -798,10 +797,10 @@
     stopAudioTick();
     audioIdx = idx;
     audioLoadedIdx = idx;
-    // Track 0 loops at 20% as background ambience;
+    // Track 0 (Debussy) loops at 30% as background ambience;
     // manually chosen clips play once at full volume.
     el.loop = idx === 0;
-    el.volume = idx === 0 ? 0.2 : 1;
+    el.volume = idx === 0 ? 0.3 : 1;
     el.src = s.src;
     try { el.load(); } catch (e) { /* ignore */ }
     $('audioTitle').textContent = s.title;
@@ -979,7 +978,7 @@
       if (selectedId) openAudioForPlace(selectedId);
     });
 
-    // Sounds of Mars controls.
+    // Composer music controls.
     $('audioBtn').addEventListener('click', function (e) {
       e.stopPropagation();
       if ($('audioPanel').classList.contains('open')) closeAudio(); else openAudio();
@@ -1141,7 +1140,7 @@
     initMap();
     buildSoundUi();
     wireEvents();
-    // Autoplay the first Sounds of Mars track in the background at startup
+    // Autoplay Debussy at 30% in the background at startup
     // (panel stays closed; the Sounds button shows the playing state).
     // WebView allows this via setMediaPlaybackRequiresUserGesture(false).
     if (sounds.length) loadAudioTrack(0, true);

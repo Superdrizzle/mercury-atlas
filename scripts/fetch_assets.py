@@ -1,5 +1,38 @@
 #!/usr/bin/env python3
 import json, os, subprocess, urllib.request, urllib.parse
+# --- Composers of Mercury audio (v1.0.2) ---
+# Free/public-domain recordings; licenses/credits in js/audio.js.
+# Generates trimmed excerpts and removes the old NASA plasma-wave clips
+# (not Mercury audio). Runs in the release workflow, which commits results.
+def composer_audio():
+    import glob
+    snd = "app/src/main/assets/sounds"
+    os.makedirs(snd, exist_ok=True)
+    tracks = [
+        ("01-debussy-clair-de-lune.mp3", "https://upload.wikimedia.org/wikipedia/commons/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg", 2, 118),
+        ("02-rachmaninoff-etude-tableau.mp3", "https://upload.wikimedia.org/wikipedia/commons/8/8a/Sergei_Rachmaninoff_-_Etudes-Tableaux%2C_Op._39%2C_No._5.oga", 0, 105),
+        ("03-beethoven-moonlight.mp3", "https://upload.wikimedia.org/wikipedia/commons/4/48/Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg", 2, 118),
+        ("04-prokofiev-suggestion-diabolique.mp3", "https://archive.org/download/Prokofiev-2VirtuosoPianoPiecesArrangedForAcousticGuitar/ProkofievSuggestionDiabolique.mp3", 0, 105),
+    ]
+    old = ["01-whistler-waves.mp3","02-chorus-waves.mp3","03-spooky-saturn.mp3",
+           "04-saturn-radio-waves.mp3","05-enceladus-plumes.mp3","06-jupiter-lightning.mp3"]
+    if all(os.path.exists(os.path.join(snd, t[0])) for t in tracks) and not any(os.path.exists(os.path.join(snd, o)) for o in old):
+        print("composer audio present"); return
+    for name, url, start, dur in tracks:
+        tmp = "/tmp/" + name + ".src"
+        req = urllib.request.Request(url, headers={"User-Agent": "MercuryAtlas/1.0.2"})
+        with urllib.request.urlopen(req) as r, open(tmp, "wb") as f:
+            f.write(r.read())
+        subprocess.run(["ffmpeg","-y","-v","error","-ss",str(start),"-t",str(dur),"-i",tmp,
+            "-af", f"loudnorm=I=-18:TP=-2:LRA=11,afade=t=in:st=0:d=2,afade=t=out:st={dur-3}:d=3",
+            "-codec:a","libmp3lame","-b:a","96k","-ar","44100","-ac","2",
+            os.path.join(snd, name)], check=True)
+        print("composer track", name)
+    for o in old:
+        p = os.path.join(snd, o)
+        if os.path.exists(p): os.remove(p); print("removed old plasma clip", o)
+composer_audio()
+
 def get(url, out):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     urllib.request.urlretrieve(url, out)
