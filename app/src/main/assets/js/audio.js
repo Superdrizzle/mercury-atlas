@@ -1,13 +1,31 @@
-/* Mercury Atlas — Music of the composers Mercury is named for.
+/* Mercury Atlas — Featured ESA BepiColombo Mercury sonification + composer music.
  * Mercury features honor artists/writers/composers; the composer-named
  * places in this atlas are Debussy, Rachmaninoff, Beethoven and Prokofiev.
  * Free/public-domain recordings only (licenses in each desc/credit).
- * First track (Debussy) loops at 30% volume as ambience while app is open.
+ * Featured first: ESA BepiColombo solar-wind sonification (magnetometer data,
+ * 1 Oct 2021 flyby; credit ESA/BepiColombo/MPO-MAG/IGEP-IWF-IC-ISAS;
+ * ESA educational/informational terms, no endorsement). Debussy (ambient:true)
+ * still loops at 30% volume while app is open.
  * No NASA plasma-wave audio: that was not Mercury audio and was removed v1.0.2.
  */
 window.MARS_SOUNDS = [
   {
+    "id": "bepicolombo-solar-wind-mercury",
+    "featured": true,
+    "title": "★ Sound of the solar wind at Mercury",
+    "place": "BepiColombo flyby",
+    "placeId": "bepicolombo",
+    "instrument": "BepiColombo MPO magnetometer · sonification",
+    "when": "First Mercury flyby · 1 Oct 2021",
+    "credit": "© ESA/BepiColombo/MPO-MAG/IGEP-IWF-IC-ISAS",
+    "desc": "FEATURED — the real Mercury recording. Not a microphone: ESA converted BepiColombo Mercury Planetary Orbiter magnetometer data from its first Mercury flyby (1 October 2021, 199 km) into sound. You hear the solar wind, Mercury's magnetic field rising and falling, and the turbulent magnetosheath crossing. Credit: ESA/BepiColombo/MPO-MAG/IGEP-IWF-IC-ISAS. Used under ESA terms for educational/informational purposes; ESA does not endorse this app. Source: esa.int BepiColombo's first tastes of Mercury science (15 Oct 2021).",
+    "src": "sounds/00-bepicolombo-solar-wind-mercury.mp3",
+    "duration": 28.8,
+    "peaks": [18,35,36,36,33,31,34,41,34,27,39,27,26,27,36,39,33,30,36,26,11]
+  },
+  {
     "id": "debussy-clair-de-lune",
+    "ambient": true,
     "title": "Debussy — Clair de lune",
     "place": "Debussy Crater",
     "placeId": "debussy",

@@ -15,6 +15,7 @@ Grab the latest APK from [Releases](https://github.com/Superdrizzle/mercury-atla
 - 🗺️ **Offline global Mercury map** — NASA MESSENGER MDIS global color mosaic tiles bundled in the APK
 - 📍 **15 places** — Caloris, Rachmaninoff, Raditladi, Kuiper, Debussy, Hokusai, Apollodorus (the Spider), Beethoven, Rembrandt, Tolstoj, Shakespeare, Discovery Rupes, Nathair Facula, Borealis Planitia, Prokofiev polar ice
 - 🔊 **Voice narration** — realistic AI voice reads ~300-word research descriptions, toggle in Layers
+- ★ **Sound of the solar wind at Mercury** — featured ESA BepiColombo magnetometer sonification from the 1 Oct 2021 flyby (© ESA/BepiColombo/MPO-MAG/IGEP-IWF-IC-ISAS, educational/informational use)
 - 🎼 **Composers of Mercury** — free/public-domain recordings of Debussy, Rachmaninoff, Beethoven & Prokofiev, the composers Mercury features are named for; Debussy *Clair de lune* loops at 30% while the app is open
 - 🛰️ **High-res streaming** — hero photos, galleries and 51 photo points stream from this repo, pinch-zoom to 8×
 - 🧊 **3D spacecraft** — NASA MESSENGER model, streamed from this repo

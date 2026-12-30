@@ -148,7 +148,7 @@
   }
 
   // ---------- In-app updates ----------
-  var APP_VERSION = '1.0.2';
+  var APP_VERSION = '1.0.3';
   var pendingUpdateUrl = null;
   function cmpVer(a, b) {
     var pa = a.split('.').map(Number), pb = b.split('.').map(Number);
@@ -676,7 +676,7 @@
     if (soundEl) return soundEl;
     soundEl = new Audio();
     soundEl.preload = 'auto';
-    soundEl.volume = 0.3; // Debussy loops at 30% while app is open
+    soundEl.volume = 0.3; // ambient track (Debussy) loops at 30%
     soundEl.loop = true;
     soundEl.addEventListener('play', updateAudioUi);
     soundEl.addEventListener('pause', updateAudioUi);
@@ -705,14 +705,14 @@
     }
     $('audioCount').textContent = sounds.length + ' clips';
     $('audioList').innerHTML = sounds.map(function (s, i) {
-      return '<button class="ap-item" data-index="' + i + '" aria-label="Play ' + esc(s.title) + '">' +
+      return '<button class="ap-item' + (s.featured ? ' featured' : '') + '" data-index="' + i + '" aria-label="Play ' + esc(s.title) + '">' +
         '<span class="ap-item-icon" aria-hidden="true"><span class="ap-mini"><i></i><i></i><i></i><i></i></span></span>' +
-        '<span class="ap-item-main"><b>' + esc(s.title) + '</b><small>' + esc(s.when) + '</small></span>' +
+        '<span class="ap-item-main"><b>' + esc(s.title) + '</b><small>' + (s.featured ? 'FEATURED · ' : '') + esc(s.when) + '</small></span>' +
         '<span class="ap-item-side"><span class="ap-item-dur">' + fmtAudioTime(s.duration) + '</span>' +
         '<span class="ap-item-tag ' + esc(s.placeId) + '">' + esc(s.place) + '</span></span>' +
       '</button>';
     }).join('');
-    loadAudioTrack(0, false);
+    loadAudioTrack(Math.max(0, sounds.findIndex(function (x) { return x.ambient; })), false);
   }
 
   function renderAudioWave(s) {
@@ -797,10 +797,10 @@
     stopAudioTick();
     audioIdx = idx;
     audioLoadedIdx = idx;
-    // Track 0 (Debussy) loops at 30% as background ambience;
-    // manually chosen clips play once at full volume.
-    el.loop = idx === 0;
-    el.volume = idx === 0 ? 0.3 : 1;
+    // Ambient track (Debussy) loops at 30%; featured/manually chosen
+    // clips (incl. BepiColombo first) play once at full volume.
+    el.loop = !!s.ambient;
+    el.volume = s.ambient ? 0.3 : 1;
     el.src = s.src;
     try { el.load(); } catch (e) { /* ignore */ }
     $('audioTitle').textContent = s.title;
@@ -1143,7 +1143,7 @@
     // Autoplay Debussy at 30% in the background at startup
     // (panel stays closed; the Sounds button shows the playing state).
     // WebView allows this via setMediaPlaybackRequiresUserGesture(false).
-    if (sounds.length) loadAudioTrack(0, true);
+    if (sounds.length) loadAudioTrack(Math.max(0, sounds.findIndex(function (x) { return x.ambient; })), true);
 
     // Developer diagnostics for WebView logcat.
     window.addEventListener('error', function (e) {

@@ -2,7 +2,7 @@
 import json, os, shutil, subprocess, time, urllib.error, urllib.request, urllib.parse
 
 USER_AGENT = (
-    "MercuryAtlas/1.0.2 "
+    "MercuryAtlas/1.0.3 "
     "(https://github.com/Superdrizzle/mercury-atlas; "
     "offline Mercury atlas asset fetch for Android release) "
     "Python-urllib"
@@ -38,6 +38,22 @@ def download(url, out, attempts=6):
             delay = 5 * 2 ** (attempt - 1)
             print(f"download error for {url}: {e}; retry {attempt}/{attempts - 1} in {delay}s", flush=True)
             time.sleep(delay)
+
+# --- Featured: ESA BepiColombo solar wind at Mercury (v1.0.3) ---
+# Official ESA video file; audio extracted. Sonification of MPO magnetometer
+# data from 1 Oct 2021 flyby. Credit: ESA/BepiColombo/MPO-MAG/IGEP-IWF-IC-ISAS.
+# ESA terms: educational/informational use with credit, no endorsement/commercial.
+def bepi_audio():
+    snd="app/src/main/assets/sounds"; os.makedirs(snd,exist_ok=True)
+    out=os.path.join(snd,"00-bepicolombo-solar-wind-mercury.mp3")
+    if os.path.exists(out): print("bepi audio present"); return
+    url="https://media.esa.int/legacy/delivery/public/videos/2021/10/013/360025/video-thumb__360025__video/orig-2110_013_AR_EN.mp4"
+    download(url,"/tmp/bepicolombo-solar-wind.mp4")
+    subprocess.run(["ffmpeg","-y","-v","error","-i","/tmp/bepicolombo-solar-wind.mp4","-vn",
+        "-af","loudnorm=I=-18:TP=-2:LRA=11","-codec:a","libmp3lame","-b:a","96k",
+        "-ar","44100","-ac","2",out],check=True)
+    print("bepi track",out)
+bepi_audio()
 
 # --- Composers of Mercury audio (v1.0.2) ---
 # Free/public-domain recordings; licenses/credits in js/audio.js.
